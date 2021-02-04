@@ -1,5 +1,6 @@
 [Explorer](https://docs.github.com/en/graphql/overview/explorer)
 
+## User
 ```graphql
 query User { 
   viewer { 
@@ -11,6 +12,7 @@ query User {
 }
 ```
 
+## Organization Users
 ```graphql
 query OrganizationUsers($login: String!, $after: String) {
   organization(login: $login) {
@@ -30,6 +32,7 @@ query OrganizationUsers($login: String!, $after: String) {
 }
 ```
 
+## Rate Limit
 ```graphql
 {
   ...rateLimit
@@ -46,6 +49,7 @@ fragment rateLimit on Query {
 }
 ```
 
+## PullRequests With Reviews
 ```graphql
 query PullRequestsWithReviews($name: String!, $owner: String!, $prCount: Int = 5, $reviewsCount: Int = 5, $after: String) {
   repository(name: $name, owner: $owner) {
@@ -79,41 +83,49 @@ fragment pullRequests on Repository {
       title
       isDraft
       mergeable
-      ...commits
       author {
         login
         avatarUrl
       }
-      reviewRequests(first: 1) {
-        nodes {
-          requestedReviewer {
-            ... on User {
-              userName: name
-              userAvatarUrl: avatarUrl
-            }
-            ... on Team {
-              teamName: name
-              teamAvatarUrl: avatarUrl
-            }
-          }
+      ...commits
+      ...reviews
+      ...reviewRequests
+    }
+  }
+}
+
+fragment reviewRequests on PullRequest {
+  reviewRequests(first: 1) {
+    nodes {
+      requestedReviewer {
+        ... on User {
+          userName: name
+          userAvatarUrl: avatarUrl
+        }
+        ... on Team {
+          teamName: name
+          teamAvatarUrl: avatarUrl
         }
       }
-      reviews(first: $reviewsCount, states: [CHANGES_REQUESTED, APPROVED]) {
+    }
+  }
+}
+
+fragment reviews on PullRequest {
+  reviews(first: $reviewsCount, states: [CHANGES_REQUESTED, APPROVED]) {
+    nodes {
+      url
+      createdAt
+      state
+      authorAssociation
+      author {
+        login
+        avatarUrl
+      }
+      onBehalfOf(first: 1) {
         nodes {
-          url
-          createdAt
-          state
-          authorAssociation
-          author {
-            login
-            avatarUrl
-          }
-          onBehalfOf(first: 1) {
-            nodes {
-              login: name
-              avatarUrl
-            }
-          }
+          login: name
+          avatarUrl
         }
       }
     }
