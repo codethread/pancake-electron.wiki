@@ -22,3 +22,31 @@ X-Accepted-OAuth-Scopes: user
 `X-OAuth-Scopes` lists the scopes your token has authorized.
 
 `X-Accepted-OAuth-Scopes` lists the scopes that the action checks for.
+
+---
+## SSO for orgs
+
+```json
+{
+  "errors": [
+    {
+      "type": "FORBIDDEN",
+      "path": [
+        "organization",
+        "membersWithRole"
+      ],
+      "extensions": {
+        "saml_failure": true
+      },
+      "locations": [
+        {
+          "line": 4,
+          "column": 5
+        }
+      ],
+      "message": "Resource protected by organization SAML enforcement. You must grant your Personal Access token access to this organization."
+    }
+  ]
+}
+
+```
