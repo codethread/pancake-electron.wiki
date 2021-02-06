@@ -5,7 +5,7 @@ at present, plan is:
 | scope | feature |
 | --- | --- |
 | **repo** | *read* public/private pull request data, including commits for checks, and reviews |
-| **read:user** ? | *read* public profile for name and image |
+| none | *read* public profile for name and image |
 |  **read:org** | *read* public/private orgs for teams (for generating quick team and filter lists) |
 
 ---
