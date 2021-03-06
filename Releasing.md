@@ -3,13 +3,13 @@ Limitations being windows and linux are not yet fully supported and will look in
 
 ## Process
 - merge in whatever features are desired into `main`
+- `git log $(git describe --tags --abbrev=0)..HEAD --pretty=format:"%h %s"` and store the log
 - create a version bump using
   - npm version patch
   - npm version minor
   - npm version major
 - `git push --follow-tags` to get the tag on github
 - create a [draft of the release](https://github.com/AHDesigns/pancake-electron/releases/new) pointing at the current tag (there's a dropdown), and keep title the same as the version
-- `git log v0.0.1..HEAD --pretty=format:"%h %s"` is helpful
 - locally `yarn publish` this takes some time, and will push the artifacts to github.
   - as a pre-release check, everything not noted by git is deleted, and then node_modules are re-installed, along with a full CI check
 - the draft release will be available for download (it's the dmg for mac, everything else is updater meta data).
