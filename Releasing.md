@@ -32,3 +32,5 @@ the above basically boils down to downloading Xcode (the full thing sadly, tools
 Open Xcode → Preferences → Accounts → Manage Certificates. Add one of each macOS-related certificate. Having one of each type allows for distribution both inside and outside the Mac App Store. The certificates are automatically added to your Keychain, where electron-builder can detect them. Your code will now automatically be signed whenever you run the build script.
 ```
 They get picked up magically (I was unable to work out how to get this from the developer portal when I wiped an old mac)
+
+for new apps, also need: https://samuelmeuli.com/blog/2019-12-28-notarizing-your-electron-app/
