@@ -24,3 +24,11 @@ Currently builds on:
 
 `--linux` is not passed yet because this fails the mac build from publishing the `latest-mac.yml` which is needed for `auto-updater` to do it's magic.
 Should look into addressing, or better yet, moving the whole thing to CD using [github action](https://github.com/marketplace/actions/electron-builder-action)
+
+## Signing macos
+[useful info](https://samuelmeuli.com/blog/2019-04-07-packaging-and-publishing-an-electron-app/#code-signing)
+the above basically boils down to downloading Xcode (the full thing sadly, tools don't cut it), create a new token
+```
+Open Xcode → Preferences → Accounts → Manage Certificates. Add one of each macOS-related certificate. Having one of each type allows for distribution both inside and outside the Mac App Store. The certificates are automatically added to your Keychain, where electron-builder can detect them. Your code will now automatically be signed whenever you run the build script.
+```
+They get picked up magically (I was unable to work out how to get this from the developer portal when I wiped an old mac)
