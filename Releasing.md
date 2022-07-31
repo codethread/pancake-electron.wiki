@@ -34,3 +34,5 @@ Open Xcode → Preferences → Accounts → Manage Certificates. Add one of each
 They get picked up magically (I was unable to work out how to get this from the developer portal when I wiped an old mac)
 
 for new apps, also need: https://samuelmeuli.com/blog/2019-12-28-notarizing-your-electron-app/
+
+For building on arm, see [link](https://github.com/electron-userland/electron-builder/issues/5689)
